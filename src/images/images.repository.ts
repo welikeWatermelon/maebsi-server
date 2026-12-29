@@ -20,12 +20,12 @@ export class ImagesRepository {
 
   async save(id: string, { full, thumbnail }: ImageFiles): Promise<void> {
     await mkdir(this.config.imageDir, { recursive: true });
-    await writeFile(join(this.config.imageDir, `${id}.jpg`), full);
-    await writeFile(join(this.config.imageDir, `${id}-small.jpg`), thumbnail);
+    await writeFile(join(this.config.imageDir, `${id}.webp`), full);
+    await writeFile(join(this.config.imageDir, `${id}-small.webp`), thumbnail);
   }
 
   getUrls(id: string): ImageUrls {
     const base = `${this.config.publicBaseUrl}/images/${id}`;
-    return { url: `${base}.jpg`, thumbnailUrl: `${base}-small.jpg` };
+    return { url: `${base}.webp`, thumbnailUrl: `${base}-small.webp` };
   }
 }

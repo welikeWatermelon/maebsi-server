@@ -81,6 +81,19 @@ export class DailyOutfitsRepository {
     return rows.map(toDailyOutfit);
   }
 
+  /** from부터 to까지. 날짜 순서대로. */
+  async findFinishedBetween(
+    range: { from: string; to: string },
+    category: Category,
+  ): Promise<DailyOutfit[]> {
+    const rows = await this.db.query<FinishedRow>(
+      `SELECT * FROM daily_outfit
+       WHERE date BETWEEN $1 AND $2 AND category = $3 AND status <> 'GENERATING' ORDER BY date`,
+      [range.from, range.to, category],
+    );
+    return rows.map(toDailyOutfit);
+  }
+
   async findOne(
     date: string,
     category: Category,

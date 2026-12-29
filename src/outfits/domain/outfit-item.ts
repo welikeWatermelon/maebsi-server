@@ -5,6 +5,8 @@ export interface OutfitItem {
   slot: Slot;
   /** 앱에 보이는 이름 */
   name: string;
+  /** 대표 색. 예: #28324A */
+  color: string;
   /** 이미지 프롬프트에 넣는 영어 표현. 색 + 소재 + 종류. */
   prompt: string;
   /** 비나 눈에도 괜찮은 겉옷이나 신발 */

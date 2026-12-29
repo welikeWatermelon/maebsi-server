@@ -25,6 +25,13 @@ export function kstDateTime(date: string, hour: number): Date {
   return new Date(`${date}T${String(hour).padStart(2, '0')}:00:00+09:00`);
 }
 
+/** 그 달의 첫날과 마지막 날. 예: 2027-02 → 2027-02-01, 2027-02-28 */
+export function monthRange(month: string): { from: string; to: string } {
+  const from = `${month}-01`;
+  const nextMonth = addDays(from, 31).slice(0, 7);
+  return { from, to: addDays(`${nextMonth}-01`, -1) };
+}
+
 export function floorToHour(at: Date): Date {
   return new Date(Math.floor(at.getTime() / HOUR_MS) * HOUR_MS);
 }

@@ -12,6 +12,7 @@ const createItem = (slot: Slot, name: string) => ({
   id: name,
   slot,
   name,
+  color: '#000000',
   prompt: '',
   isWaterproof: false,
   isLight: false,

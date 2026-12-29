@@ -22,7 +22,10 @@ export interface RecommendationResponseDto {
     issuedAt: string;
     source: string;
   };
-  outfit: { summary: string; items: { slot: Slot; name: string }[] };
+  outfit: {
+    summary: string;
+    items: { slot: Slot; name: string; color: string }[];
+  };
   image: (ImageUrls & { alt: string; aiGenerated: true }) | null;
 }
 
@@ -43,7 +46,11 @@ export function toRecommendationResponse(
     },
     outfit: {
       summary: describeOutfit(daily.weather, daily.outfit),
-      items: daily.outfit.map(({ slot, name }) => ({ slot, name })),
+      items: daily.outfit.map(({ slot, name, color }) => ({
+        slot,
+        name,
+        color,
+      })),
     },
     image: imageUrls && {
       ...imageUrls,
