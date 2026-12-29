@@ -108,8 +108,8 @@ describe('전날 밤 준비', () => {
     expect(test.images.requests).toHaveLength(2);
   });
 
-  it('이미지가 두 번 실패해도 세 번째에 성공한다', async () => {
-    test.images.failures = ['ERROR', 'BROKEN_FILE'];
+  it('깨진 파일이나 배경이 있는 사진은 버리고 다시 만든다', async () => {
+    test.images.failures = ['BROKEN_FILE', 'OPAQUE'];
     await runEvening();
     expect((await findOne())?.status).toBe('READY');
     expect(test.images.requests).toHaveLength(4);

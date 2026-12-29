@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import pg from 'pg';
+import sharp from 'sharp';
 import { AppModule } from '../../src/app.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import { ClockService } from '../../src/clock/clock.service.js';
@@ -48,7 +49,7 @@ export class FakeWeatherClient implements WeatherClient {
 export class FakeImageGenerator implements ImageGenerator {
   requests: ImageRequest[] = [];
   /** 앞에서부터 하나씩 쓴다. 비어 있으면 정상 이미지를 만든다. */
-  failures: ('ERROR' | 'BROKEN_FILE')[] = [];
+  failures: ('ERROR' | 'BROKEN_FILE' | 'OPAQUE')[] = [];
   private readonly placeholder = new PlaceholderImageGenerator({
     ...appConfig(),
     isProduction: false,
@@ -60,8 +61,17 @@ export class FakeImageGenerator implements ImageGenerator {
     if (failure === 'ERROR') return Promise.reject(new Error('차단됨'));
     if (failure === 'BROKEN_FILE')
       return Promise.resolve(Buffer.from('이미지가 아님'));
+    if (failure === 'OPAQUE') return createOpaqueImage();
     return this.placeholder.generate(request);
   }
+}
+
+function createOpaqueImage(): Promise<Buffer> {
+  return sharp({
+    create: { width: 900, height: 1200, channels: 3, background: '#DADDE0' },
+  })
+    .png()
+    .toBuffer();
 }
 
 export class FakeClock extends ClockService {

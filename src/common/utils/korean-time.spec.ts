@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, isDate, kstDateTime, toKstDate } from './korean-time.js';
+import {
+  addDays,
+  isDate,
+  kstDateTime,
+  monthRange,
+  toKstDate,
+} from './korean-time.js';
 
 it('UTC로는 전날인 시각도 한국 날짜로 바꾼다', () => {
   expect(toKstDate(new Date('2027-01-14T15:30:00Z'))).toBe('2027-01-15');
@@ -26,4 +32,12 @@ describe('isDate', () => {
       expect(isDate(value)).toBe(false);
     },
   );
+});
+
+it.each([
+  ['2027-02', '2027-02-01', '2027-02-28'],
+  ['2028-02', '2028-02-01', '2028-02-29'],
+  ['2026-12', '2026-12-01', '2026-12-31'],
+])('%s의 첫날과 마지막 날을 구한다', (month, from, to) => {
+  expect(monthRange(month)).toEqual({ from, to });
 });

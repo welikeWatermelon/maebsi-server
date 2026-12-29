@@ -1,4 +1,5 @@
 import type { OutfitItem, Slot } from '../outfit-item.js';
+import { findColor } from './color-names.js';
 
 type Traits = Partial<Pick<OutfitItem, 'isWaterproof' | 'isLight'>>;
 type CreateGarment = (
@@ -18,6 +19,7 @@ function createGarmentFactory(slot: Slot): CreateGarment {
     id: prompt.replaceAll(' ', '-'),
     slot,
     name,
+    color: findColor(name),
     prompt,
     isWaterproof: false,
     isLight: false,

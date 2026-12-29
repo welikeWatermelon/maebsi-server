@@ -5,6 +5,7 @@ import {
   CATEGORY_NAMES,
   type Category,
 } from './domain/category.js';
+import { type MonthResponseDto, toMonthDay } from './dto/month-response.dto.js';
 import {
   type RecommendationResponseDto,
   toRecommendationResponse,
@@ -13,7 +14,11 @@ import {
   toWidgetResponse,
   type WidgetResponseDto,
 } from './dto/widget-response.dto.js';
-import { categorySchema, recommendationDateSchema } from './outfits.schemas.js';
+import {
+  categorySchema,
+  monthSchema,
+  recommendationDateSchema,
+} from './outfits.schemas.js';
 import { RecommendationsService } from './recommendations.service.js';
 
 /** 모두에게 같은 내용이라 5분 동안 캐시해도 된다. */
@@ -35,6 +40,22 @@ export class RecommendationsController {
         name: CATEGORY_NAMES[code],
       })),
     };
+  }
+
+  @Get('recommendations')
+  @Header('Cache-Control', PUBLIC_CACHE)
+  async getMonth(
+    @Query('month', { schema: monthSchema }) month: string,
+    @Query('category', { schema: categorySchema }) category: Category,
+  ): Promise<MonthResponseDto> {
+    const dailies = await this.recommendations.getMonth(category, month);
+    const days = dailies.map((daily) =>
+      toMonthDay(
+        daily,
+        daily.imageId && this.images.getUrls(daily.imageId).thumbnailUrl,
+      ),
+    );
+    return { month, category, days };
   }
 
   @Get('recommendations/:date')

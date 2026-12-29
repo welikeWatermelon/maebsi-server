@@ -55,19 +55,24 @@ export class ImagesService {
 }
 
 async function assertUsable(source: Buffer): Promise<void> {
-  const { width, height } = await sharp(source).metadata();
+  const image = sharp(source);
+  const { width, height } = await image.metadata();
   const isRightShape =
     Math.abs(width / height - ASPECT_RATIO) <= ASPECT_RATIO_TOLERANCE;
   if (width < MIN_WIDTH || !isRightShape)
     throw new Error(`크기가 맞지 않습니다: ${width}x${height}`);
+  // 앱 화면이 흰색이라 배경이 있으면 옷 주위에 네모가 보인다.
+  const { isOpaque } = await image.stats();
+  if (isOpaque) throw new Error('배경이 투명하지 않습니다.');
 }
 
+/** 투명 배경을 지키면서 PNG보다 훨씬 작게 저장한다. */
 async function convert(source: Buffer): Promise<ImageFiles> {
   const [full, thumbnail] = await Promise.all([
-    sharp(source).jpeg({ quality: 85 }).toBuffer(),
+    sharp(source).webp({ quality: 85 }).toBuffer(),
     sharp(source)
       .resize({ width: THUMBNAIL_WIDTH })
-      .jpeg({ quality: 80 })
+      .webp({ quality: 80 })
       .toBuffer(),
   ]);
   return { full, thumbnail };

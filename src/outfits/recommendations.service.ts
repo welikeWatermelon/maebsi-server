@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ClockService } from '../clock/clock.service.js';
 import { ApiException } from '../common/exceptions/api.exception.js';
-import { addDays, toKstDate } from '../common/utils/korean-time.js';
+import { addDays, monthRange, toKstDate } from '../common/utils/korean-time.js';
 import type {
   HourlyForecast,
   Observation,
@@ -37,6 +37,16 @@ export class RecommendationsService {
     const found = await this.dailyOutfits.findOne(date, category);
     if (!found) throw new ApiException('RECOMMENDATION_NOT_READY');
     return found;
+  }
+
+  /** 그 달의 추천. 오늘보다 뒤의 날은 미리 보여주지 않는다. */
+  getMonth(category: Category, month: string): Promise<DailyOutfit[]> {
+    const { from, to } = monthRange(month);
+    const today = toKstDate(this.clock.now());
+    return this.dailyOutfits.findFinishedBetween(
+      { from, to: to < today ? to : today },
+      category,
+    );
   }
 
   async getWidgetData(category: Category): Promise<WidgetData> {
