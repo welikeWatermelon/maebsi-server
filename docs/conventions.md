@@ -83,7 +83,7 @@ type: `feat` 기능, `fix` 버그, `refactor` 동작이 그대로인 정리, `te
 
 ## 8. 기본값과 다르게 정한 것
 
-- **oxlint 대신 ESLint.** 요즘 NestJS 템플릿은 oxlint를 쓴다. 폴더 방향 규칙을 만들기 쉽고 앱(Expo)과 같은 도구라서 ESLint를 골랐다.
+- **oxlint 대신 ESLint.** 요즘 NestJS 템플릿은 oxlint를 쓴다. 폴더 방향, 순환 import, 파일 이름 규칙을 공개된 플러그인으로 바로 걸 수 있어서 ESLint를 골랐다.
 - **ORM 없이 SQL.** 테이블이 5개이고, 두 번 만들지 않게 막는 `ON CONFLICT` 같은 PostgreSQL 기능을 직접 쓴다. 테이블이 늘어 반복이 많아지면 다시 정한다.
 - **class-validator 대신 zod.** 요즘 NestJS가 스키마 검사를 기본 기능으로 지원하고, 환경변수 검사에도 같이 쓴다.
 - **복잡도 10.** 이 개념을 만든 McCabe가 권한 값이다.
