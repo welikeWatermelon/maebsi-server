@@ -1,0 +1,14 @@
+# 내 컴퓨터에서만 쓰는 개발용 DB. 비밀번호는 .env의 PGPASSWORD를 쓴다.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${PGUSER:?.env에 PGUSER를 적어 주세요}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?.env에 PGPASSWORD를 적어 주세요}
+      POSTGRES_DB: ${PGDATABASE:?.env에 PGDATABASE를 적어 주세요}
+    ports:
+      - '127.0.0.1:${PGPORT:-5432}:5432'
+    volumes:
+      - db:/var/lib/postgresql/data
+volumes:
+  db:
